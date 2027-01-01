@@ -102,6 +102,24 @@ cp -R asb-skills-agentic-ai/collections/agentic-ai/v1/leaves/agent-response-gene
 
 The search script below prints the slug of each match.
 
+## Query without installing
+
+Release `agentic-ai-v1.1.1` is also served by the read-only ASB MCP service, together with the nine other collections. The service needs no key and installs nothing:
+
+```bash
+claude mcp add --transport http asb https://holobiomicslab.cnrs.fr/asb/mcp.php
+```
+
+As surveyed on 2027-01-01, the service serves 668 of the 668 records of this release: 59 can be read in full, and 609 are described with a link to their released file in this repository, pinned to commit `c6453aa6a16c`. A readable text is no proof of scientific validity: check each step against the cited paper.
+
+For example, the tool `search_skills` called with
+
+```json
+{"goal": "model evaluation", "domain": "agentic-ai", "limit": 3}
+```
+
+returned 5 records on that date. The [guide of the service](https://github.com/HolobiomicsLab/asb-skill-collections/blob/main/docs/remote-service.md) describes its five tools, its limits and what the three states of a record mean. To browse by hand, open the [page of this collection](https://holobiomicslab.cnrs.fr/asb/collections/agentic-ai/).
+
 ## Search offline
 
 The search script needs only the Python standard library.
